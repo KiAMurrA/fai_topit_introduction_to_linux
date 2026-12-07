@@ -1,0 +1,28 @@
+#!/bin/bash
+
+OPERATIONS_COUNT=400
+NUM="3.1415926535"
+
+run_benchmark() {
+    for ((i = 0; i < OPERATIONS_COUNT; i++)); do
+        bc -l <<< "scale=10; $NUM * $NUM" > /dev/null
+    done
+}
+
+echo "Запуск бенчмарка: $OPERATIONS_COUNT операций умножения"
+
+START_TIME=$(date +%s%N)
+
+run_benchmark
+
+END_TIME=$(date +%s%N)
+TIME_IN_NS=$((END_TIME - START_TIME))
+TIME_IN_SEC=$(bc -l <<< "scale=6; $TIME_IN_NS / 1000000000")
+
+FLOPS=$(bc -l <<< "scale=2; $OPERATIONS_COUNT / $TIME_IN_SEC")
+
+echo "----------------------------------------"
+echo "Количество операций : $OPERATIONS_COUNT"
+echo "Затраченное время   : $TIME_IN_SEC сек."
+echo "Производительность  : $FLOPS FLOPS"
+echo "----------------------------------------"

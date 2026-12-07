@@ -1,0 +1,139 @@
+===INVENTORY (format v3)===
+===KERNEL name===
+Linux
+===KERNEL RELEASE===
+6.12.107+deb13-amd64
+===KERNEL ARCHITECTURE===
+x86_64
+===VERSION OS===
+13
+===CPU MODEL===
+Intel(R) Core(TM) Ultra 7 155H
+===CPU MHz===
+2995.198
+===LOGICAL CORES===
+2
+===CASH SIZE===
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               128 KiB (2 instances)
+L2 cache:                                4 MiB (2 instances)
+L3 cache:                                48 MiB (2 instances)
+===MEMORY SIZE===
+3,8Gi
+===INFORMATION ABOUT MOTHERBOARD===
+Oracle Corporation
+VirtualBox
+===INFORMATION ABOUT BIOS===
+VirtualBox
+12/01/2006
+===INFORMATION ABOUT PCI===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:08.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+===Пользователи===
+Пользователь: root
+  UID: 0
+  Группы: root
+  Последний вход: Последний вход в систему:          ноя22/12:59                      
+
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 23, 2026
+Пользователь: sergey
+  UID: 1000
+  Группы: sergey sudo users project
+  Последний вход: Последний вход в систему:          08:10                               
+
+Последние входы в систему:
+11:01 sudo[11428]:   sergey : TTY=pts/3 ; PWD=/home/sergey ; USER=root ; COMMAND=/usr/bin/chage -l root
+11:01 sudo[11428]: pam_unix(sudo:session): session opened for user root(uid=0) by sergey(uid=1000)
+11:01 sudo[11428]: pam_unix(sudo:session): session closed for user root
+  Смена пароля: Последний раз пароль был изменён				: сен 14, 2026
+Пользователь: NSG-1
+  UID: 1001
+  Группы: NSG-1 users
+  Последний вход: Последний вход в систему:          ноя18/14:35                      
+
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 17, 2026
+Пользователь: u1
+  UID: 1002
+  Группы: u1 project
+  Последний вход: 
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 18, 2026
+Пользователь: u2
+  UID: 1003
+  Группы: u2 project
+  Последний вход: 
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 23, 2026
+Пользователь: u3
+  UID: 1004
+  Группы: u3 project
+  Последний вход: Последний вход в систему:          ноя18/12:52                      
+
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 18, 2026
+Пользователь: u4
+  UID: 1005
+  Группы: u4 sec2ro
+  Последний вход: 
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 18, 2026
+Пользователь: u5
+  UID: 1006
+  Группы: u5 sec2ro
+  Последний вход: 
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 18, 2026
+===Параметры sshd===
+Эффективные значения (sshd -T):
+permitrootlogin no
+port 22
+logingracetime 30
+maxauthtries 2
+passwordauthentication no
+pubkeyauthentication yes
+
+Источник значений:
+  permitrootlogin: задан явно (/etc/ssh/sshd_config:PermitRootLogin no)
+  port: по умолчанию
+  logingracetime: задан явно (/etc/ssh/sshd_config:LoginGraceTime 30)
+  maxauthtries: задан явно (/etc/ssh/sshd_config:MaxAuthTries 2)
+  passwordauthentication: задан явно (/etc/ssh/sshd_config:PasswordAuthentication no)
+  pubkeyauthentication: задан явно (/etc/ssh/sshd_config:PubkeyAuthentication yes)
+===Топ-5 процессов по памяти===
+    PID    PPID USER     %MEM COMMAND
+  10860    2807 sergey   13.6 /home/sergey/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/node --dns-result-order=ipv4first /home/sergey/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   2077    1890 sergey    9.3 /usr/bin/gnome-shell
+   3943    3904 Debian-+  5.3 /usr/bin/gnome-shell
+   2182    2035 sergey    5.1 /usr/bin/gnome-software --gapplication-service
+   2881    2807 sergey    3.7 /home/sergey/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/node /home/sergey/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/out/bootstrap-fork --type=agentHost --logsPath /home/sergey/.vscode-server/data/logs/20261125T081113 --user-data-dir /home/sergey/.vscode-server/data --telemetry-level all
+===Подозрительные учётные записи===
+Пустой пароль в /etc/shadow:
+  не найдено
+UID 0, кроме root:
+  не найдено
+===Файлы с suid===
+-rwsr-xr-x root root /usr/bin/chfn
+-rwsr-xr-x root root /usr/bin/chsh
+-rwsr-xr-x root root /usr/bin/fusermount3
+-rwsr-xr-x root root /usr/bin/gpasswd
+-rwsr-xr-x root root /usr/bin/mount
+-rwsr-xr-x root root /usr/bin/newgrp
+-rwsr-xr-x root root /usr/bin/ntfs-3g
+-rwsr-xr-x root root /usr/bin/passwd
+-rwsr-xr-x root root /usr/bin/pkexec
+-rwsr-xr-x root root /usr/bin/su
+-rwsr-xr-x root root /usr/bin/sudo
+-rwsr-xr-x root root /usr/bin/umount
+-rwsr-xr-- root dip /usr/sbin/pppd

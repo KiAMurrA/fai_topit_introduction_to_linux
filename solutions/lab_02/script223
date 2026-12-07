@@ -1,0 +1,13 @@
+#!/bin/bash
+
+result=""
+echo "Вводите строки"
+while true; do
+	read -r line
+	if [[ "$line" == "q" ]]; then
+		break
+	fi
+	result="${result}${line}"
+done
+
+echo "Результат: $result"

@@ -1,0 +1,12 @@
+#!/bin/bash
+
+kol=0
+echo "Вводите числа"
+while true; do
+	read -r num
+	((kol++))
+	if (( $num % 2 == 0 )); then
+		break
+	fi
+done
+echo "Количество чисел: $kol"

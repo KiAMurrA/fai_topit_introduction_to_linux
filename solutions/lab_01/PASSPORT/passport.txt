@@ -1,0 +1,62 @@
+===date information===
+Ср 25 ноя 2026 11:01:17 MSK
+===hostname information===
+Debian
+===name of user information===
+sergey
+sergey   seat0        2026-11-25 08:10
+sergey   tty2         2026-11-25 08:10
+sergey   sshd         2026-11-25 10:53 (10.0.2.2)
+Debian-gdm seat0        2026-11-25 09:08
+Debian-gdm tty1         2026-11-25 09:08
+===information about directory===
+/home/sergey
+===Files===
+Desktop
+docker-workshop
+Documents
+Downloads
+image-10.png
+image-11.png
+image-12.png
+image-13.png
+image-14.png
+image-15.png
+image-1.png
+image-2.png
+image-3.png
+image-4.png
+image-5.png
+image-6.png
+image-7.png
+image-8.png
+image-9.png
+image.png
+key.pub
+Music
+nohup.out
+part3.txt
+PASSPORT
+Pictures
+Public
+report_3lab.md
+script221
+script222
+script223
+script224
+script225
+script226
+script23
+script31
+script32
+script32.log
+script_passport.sh
+script_passport_v2.sh
+script_passport_v3.sh
+ssh_sessions.txt
+Templates
+temp.tmp
+TEST1
+TEST2
+Videos
+=====================

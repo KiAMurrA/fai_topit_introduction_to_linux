@@ -1,0 +1,34 @@
+#!/bin/bash
+
+programs=("nano" "vi" "links")
+missing=0
+
+for prog in "${programs[@]}"; do
+    if ! which "$prog" &> /dev/null; then
+        echo "Ошибка: программа '$prog' не установлена в системе."
+        missing=1
+    fi
+done
+
+if (( missing == 1 )); then
+    echo "Завершение работы из-за отсутствия обязательных программ."
+    exit 1
+fi
+
+while true; do
+    echo ""
+    echo "=== Меню ==="
+    echo "1. Запуск nano"
+    echo "2. Запуск vi"
+    echo "3. Запуск links"
+    echo "4. Выход"
+    read -rp "Выберите пункт (1-4): " choice
+
+    case "$choice" in
+        1) nano ;;
+        2) vi ;;
+        3) links ;;
+        4) echo "Выход из меню."; exit 0 ;;
+        *) echo "Неверный ввод. Пожалуйста, выберите число от 1 до 4." ;;
+    esac
+done

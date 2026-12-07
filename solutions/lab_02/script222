@@ -1,0 +1,18 @@
+#!/bin/bash
+
+if [[ $# -ne 3 ]]; then
+	echo "Введено неверное количество чисел!"
+	exit 1
+fi
+
+max=$1
+
+if (( $2 > max )); then
+	max=$2
+fi
+
+if (( $3 > max )); then
+	max=$3
+fi
+
+echo "Максимальное число - $max"
