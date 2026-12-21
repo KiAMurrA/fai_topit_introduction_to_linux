@@ -1,0 +1,255 @@
+===INVENTORY (format v5)===
+===KERNEL name===
+Linux
+===KERNEL RELEASE===
+6.12.107+deb13-amd64
+===KERNEL ARCHITECTURE===
+x86_64
+===VERSION OS===
+13
+===CPU MODEL===
+Intel(R) Core(TM) Ultra 7 155H
+===CPU MHz===
+2995.198
+===LOGICAL CORES===
+2
+===CASH SIZE===
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               128 KiB (2 instances)
+L2 cache:                                4 MiB (2 instances)
+L3 cache:                                48 MiB (2 instances)
+===MEMORY SIZE===
+3,8Gi
+===INFORMATION ABOUT MOTHERBOARD===
+Oracle Corporation
+VirtualBox
+===INFORMATION ABOUT BIOS===
+VirtualBox
+12/01/2006
+===INFORMATION ABOUT PCI===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:08.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+===Пользователи===
+Пользователь: root
+  UID: 0
+  Группы: root
+  Последний вход: Последний вход в систему:          ноя22/12:59                      
+
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 23, 2026
+Пользователь: sergey
+  UID: 1000
+  Группы: sergey sudo users project
+  Последний вход: Последний вход в систему:          14:13                               
+
+Последние входы в систему:
+15:04 sudo[11402]:   sergey : TTY=pts/1 ; PWD=/home/sergey ; USER=root ; COMMAND=/usr/bin/chage -l root
+15:04 sudo[11402]: pam_unix(sudo:session): session opened for user root(uid=0) by sergey(uid=1000)
+15:04 sudo[11402]: pam_unix(sudo:session): session closed for user root
+  Смена пароля: Последний раз пароль был изменён				: сен 14, 2026
+Пользователь: NSG-1
+  UID: 1001
+  Группы: NSG-1 users
+  Последний вход: Последний вход в систему:          ноя18/14:35                      
+
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 17, 2026
+Пользователь: u1
+  UID: 1002
+  Группы: u1 project
+  Последний вход: 
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 18, 2026
+Пользователь: u2
+  UID: 1003
+  Группы: u2 project
+  Последний вход: 
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 23, 2026
+Пользователь: u3
+  UID: 1004
+  Группы: u3 project
+  Последний вход: Последний вход в систему:          ноя18/12:52                      
+
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 18, 2026
+Пользователь: u4
+  UID: 1005
+  Группы: u4 sec2ro
+  Последний вход: 
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 18, 2026
+Пользователь: u5
+  UID: 1006
+  Группы: u5 sec2ro
+  Последний вход: 
+Последние входы в систему:
+  Смена пароля: Последний раз пароль был изменён				: ноя 18, 2026
+===Параметры sshd===
+Эффективные значения (sshd -T):
+permitrootlogin no
+port 22
+logingracetime 30
+maxauthtries 2
+passwordauthentication no
+pubkeyauthentication yes
+
+Источник значений:
+  permitrootlogin: задан явно (/etc/ssh/sshd_config:PermitRootLogin no)
+  port: по умолчанию
+  logingracetime: задан явно (/etc/ssh/sshd_config:LoginGraceTime 30)
+  maxauthtries: задан явно (/etc/ssh/sshd_config:MaxAuthTries 2)
+  passwordauthentication: задан явно (/etc/ssh/sshd_config:PasswordAuthentication no)
+  pubkeyauthentication: задан явно (/etc/ssh/sshd_config:PubkeyAuthentication yes)
+===Топ-5 процессов по памяти===
+    PID    PPID USER     %MEM COMMAND
+  10806   10783 dnsmasq  10.2 mysqld
+   3069    3022 sergey   10.0 /home/sergey/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node --dns-result-order=ipv4first /home/sergey/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   2134    1956 sergey    9.9 /usr/bin/gnome-shell
+   2249    2100 sergey    5.4 /usr/bin/gnome-software --gapplication-service
+   3022    3018 sergey    3.4 /home/sergey/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/node /home/sergey/.vscode-server/cli/servers/Stable-5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-c8a48ca4-d5ee-4d6b-8584-b1dfd1e5175c
+===Подозрительные учётные записи===
+Пустой пароль в /etc/shadow:
+  не найдено
+UID 0, кроме root:
+  не найдено
+===Файлы с suid===
+-rwsr-xr-x root root /usr/bin/chfn
+-rwsr-xr-x root root /usr/bin/chsh
+-rwsr-xr-x root root /usr/bin/fusermount3
+-rwsr-xr-x root root /usr/bin/gpasswd
+-rwsr-xr-x root root /usr/bin/mount
+-rwsr-xr-x root root /usr/bin/newgrp
+-rwsr-xr-x root root /usr/bin/ntfs-3g
+-rwsr-xr-x root root /usr/bin/passwd
+-rwsr-xr-x root root /usr/bin/pkexec
+-rwsr-xr-x root root /usr/bin/su
+-rwsr-xr-x root root /usr/bin/sudo
+-rwsr-xr-x root root /usr/bin/umount
+-rwsr-xr-- root dip /usr/sbin/pppd
+===Диски===
+  NAME  SIZE  SECTOR_BYTES  SECTORS_512  MODEL
+  sda   60G   512           125829120    VBOX HARDDISK
+  sdb   2,7G  512           5662310      VBOX HARDDISK
+  sdc   2G    512           4194304      VBOX HARDDISK
+  sdd   2G    512           4194304      VBOX HARDDISK
+  sde   2G    512           4194304      VBOX HARDDISK
+  sdf   2G    512           4194304      VBOX HARDDISK
+  sdg   2G    512           4194304      VBOX HARDDISK
+  sdh   2G    512           4194304      VBOX HARDDISK
+  sdi   2G    512           4194304      VBOX HARDDISK
+  (SECTORS_512 - число 512-байтных секторов по blockdev --getsz)
+===Разделы===
+  NAME  DISK  SIZE   PTTYPE  PARTUUID
+  sda1  sda   56,9G  dos     d6ebd47c-01
+  sda2  sda   1K     dos     d6ebd47c-02
+  sda5  sda   3,1G   dos     d6ebd47c-05
+  sdb1  sdb   2,7G   gpt     5f6ff95d-4bd9-442f-9cf8-0edb4933f2f4
+  sdc1  sdc   2G     gpt     79d32a20-19c4-4b78-bbbc-27b834dc3e10
+  sdd1  sdd   2G     gpt     a5269662-5efb-464b-b010-898bebc075c9
+  sde1  sde   2G     gpt     f6c4e291-7c25-452d-bb8b-e813181e6e39
+  sdf1  sdf   2G     gpt     e2e12ef7-eb68-468f-b9f2-412716aecd95
+  sdg1  sdg   2G     gpt     088afc3e-9b08-4481-b374-29d676959c17
+  sdh1  sdh   2G     gpt     e5dc716d-2466-4144-898c-3a93c1410985
+  sdi1  sdi   2G     gpt     e6865e49-8a5d-4f4c-8680-aaa4c3119fb6
+===Файловые системы===
+  DEVICE                      TYPE  UUID                                  LABEL  SIZE   USED  USE%  MOUNTPOINT
+  /dev/mapper/gr01-lv_linear  ext4  cf3ccfc9-64ac-40b7-8350-6d06dba288d2  -      4G     800K  1%    /mnt/vol1
+  /dev/mapper/gr02-lv_stripe  ext4  9318440e-8739-4c09-987a-1def2dd00fe4  -      4G     1,1M  1%    /mnt/vol2
+  /dev/mapper/gr03-lv_mirror  ext4  cff1650b-59da-4931-a041-511e09ab59c4  -      1G     284K  1%    /mnt/vol3
+  /dev/sda1                   ext4  1ae39326-3828-4bbd-8958-c7ede9b1f7bf  -      56,9G  20G   38%   /
+  /dev/sda5                   swap  df12a356-3c68-412f-8e51-866488c7dc08  -      3,1G   -     -     [SWAP]
+  /dev/sdb1                   ext4  9541b6fe-5233-4753-89ac-059c4ee646b3  -      2,7G   -     -     не смонтирована
+===Точки монтирования===
+Смонтированные дисковые ФС (findmnt):
+  SOURCE                      TARGET     FSTYPE  OPTIONS
+  /dev/sda1                   /          ext4    rw,relatime,errors=remount-ro
+  /dev/mapper/gr03-lv_mirror  /mnt/vol3  ext4    rw,relatime
+  /dev/mapper/gr01-lv_linear  /mnt/vol1  ext4    rw,relatime
+  /dev/mapper/gr02-lv_stripe  /mnt/vol2  ext4    rw,relatime,stripe=32
+
+Сверка с /etc/fstab:
+  FSTAB_SOURCE                               MOUNTPOINT     TYPE         OPTIONS            STATUS
+  UUID=1ae39326-3828-4bbd-8958-c7ede9b1f7bf  /              ext4         errors=remount-ro  смонтирована
+  UUID=df12a356-3c68-412f-8e51-866488c7dc08  none           swap         sw                 swap активен
+  /dev/sr0                                   /media/cdrom0  udf,iso9660  user,noauto        НЕТ СМОНТИРОВАННОЙ ФС (noauto)
+  UUID=cf3ccfc9-64ac-40b7-8350-6d06dba288d2  /mnt/vol1      ext4         defaults,nofail    смонтирована (nofail)
+  UUID=9318440e-8739-4c09-987a-1def2dd00fe4  /mnt/vol2      ext4         defaults,nofail    смонтирована (nofail)
+  UUID=cff1650b-59da-4931-a041-511e09ab59c4  /mnt/vol3      ext4         defaults,nofail    смонтирована (nofail)
+
+Записи fstab без смонтированной ФС:
+  /dev/sr0 -> /media/cdrom0 (udf,iso9660)
+===LVM===
+Физические тома (pvs):
+  PV         VG    Fmt   Attr  PSize   PFree
+  /dev/sdc1  gr01  lvm2  a--   <2,00g  0
+  /dev/sdd1  gr03  lvm2  a--   <2,00g  1016,00m
+  /dev/sde1  gr03  lvm2  a--   <2,00g  1016,00m
+  /dev/sdf1  gr01  lvm2  a--   <2,00g  <1,99g
+  /dev/sdg1  gr02  lvm2  a--   <2,00g  0
+  /dev/sdh1  gr02  lvm2  a--   <2,00g  0
+  /dev/sdi1  gr01  lvm2  a--   <2,00g  0
+
+Группы томов (vgs):
+  VG    #PV  #LV  Attr    VSize   VFree
+  gr01  3    1    wz--n-  <5,99g  <1,99g
+  gr02  2    1    wz--n-  3,99g   0
+  gr03  2    1    wz--n-  3,99g   1,98g
+
+Логические тома (lvs):
+  LV         VG    Attr        LSize
+  lv_linear  gr01  -wi-ao----  4,00g
+  lv_stripe  gr02  -wi-ao----  3,99g
+  lv_mirror  gr03  rwi-aor---  1,00g
+
+Тип отображения и устройства (lvs -a -o+devices):
+  LV                    VG    Type     Devices
+  lv_linear             gr01  linear   /dev/sdi1(0)
+  lv_linear             gr01  linear   /dev/sdc1(0)
+  lv_linear             gr01  linear   /dev/sdf1(0)
+  lv_stripe             gr02  striped  /dev/sdh1(0),/dev/sdg1(0)
+  lv_mirror             gr03  raid1    lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0]  gr03  linear   /dev/sdd1(1)
+  [lv_mirror_rimage_1]  gr03  linear   /dev/sde1(1)
+  [lv_mirror_rmeta_0]   gr03  linear   /dev/sdd1(0)
+  [lv_mirror_rmeta_1]   gr03  linear   /dev/sde1(0)
+===Docker===
+Версия клиента: 29.9.1
+Версия сервера: 29.9.1
+
+Образы:
+  REPOSITORY                     TAG                ID            SIZE
+  my-ubuntu                      1.0                de1c59e2ce04  121MB
+  nginx                          latest             d7651a0bea49  244MB
+  club-demo                      1.0                74e9028f34e7  189MB
+  redis                          7.4-alpine         858f009f9709  57.8MB
+  mysql                          8.0                7dcddc01f13b  1.1GB
+  hello-world                    latest             8c1bdbe92e92  25.9kB
+  wordpress                      6.8-php8.3-apache  30bff39330d1  1.06GB
+  goharbor/redis-photon          v2.14.0            f4fd0341c992  233MB
+  goharbor/trivy-adapter-photon  v2.14.0            ac04556fe3c2  526MB
+  goharbor/harbor-registryctl    v2.14.0            c5280fadd198  237MB
+  goharbor/registry-photon       v2.14.0            b20f12d92b0f  124MB
+  goharbor/nginx-photon          v2.14.0            577d0bf214d8  209MB
+  goharbor/harbor-log            v2.14.0            b65eb5e9d361  227MB
+  goharbor/harbor-jobservice     v2.14.0            c31385fbb17c  259MB
+  goharbor/harbor-core           v2.14.0            0ce3d295ff74  274MB
+  goharbor/harbor-portal         v2.14.0            acfd27abbe0a  220MB
+  goharbor/harbor-db             v2.14.0            1d49b4b5c8c0  396MB
+  goharbor/prepare               v2.14.0            23f9bcbc86e6  313MB
+  ubuntu                         latest             a8417def3fc3  163MB
+
+Запущенные контейнеры:
+  ID            NAME    IMAGE                        STATUS        PORTS
+  83cdfd2b5fea  wp_web  wordpress:6.8-php8.3-apache  Up 3 minutes  0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+  3543f5e371eb  wp_db   mysql:8.0                    Up 3 minutes  3306/tcp, 33060/tcp

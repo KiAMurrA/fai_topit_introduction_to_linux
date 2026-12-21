@@ -75,12 +75,12 @@ Mount count:              41
 ```
  
 ### 2.3 Резерв блоков на /dev/sdb1 до и после `tune2fs -m 1`
-До (`~/part2_before.txt`):
+До:
 ```text
 Block count:              262144
 Reserved block count:     13107
 ```
-Команда и после (`~/part2_after.txt`):
+Команда и после:
 ```bash
 sudo tune2fs -m 1 /dev/sdb1
 ```
@@ -92,7 +92,7 @@ Reserved block count:     2621
 ## Часть 3. Изменение размера раздела и ФС
  
 ### 3.1 `fdisk -l` до и после
-До (`~/part3_fdisk_before.txt`), `df` до (`~/part3_df_before.txt`):
+До:
 ```text
 Диск /dev/sdb: 2,7 GiB, 2899102720 байт, 5662310 секторов
 Disk model: VBOX HARDDISK   
@@ -105,7 +105,7 @@ Disk model: VBOX HARDDISK
 Устр-во    начало   Конец Секторы Размер Тип
 /dev/sdb1    2048 2099199 2097152     1G Файловая система Linux
 ```
-После (`~/part3_fdisk_after.txt`):
+После:
 ```text
 Диск /dev/sdb: 2,7 GiB, 2899102720 байт, 5662310 секторов
 Disk model: VBOX HARDDISK   
@@ -118,7 +118,6 @@ Disk model: VBOX HARDDISK
 Устр-во    начало   Конец Секторы Размер Тип
 /dev/sdb1    2048 5660671 5658624   2,7G Файловая система Linux
 ```
-Начальный сектор раздела: до `<...>`, после `<...>` (должен совпадать).
  
 ### 3.2 Команды
 ```bash
@@ -413,14 +412,16 @@ sr0                          11:0    1 1024M  1 rom
  
 ### 5.1 /etc/fstab
 ```text
-<cat /etc/fstab — должны быть три строки с UUID и nofail для /mnt/vol1, /mnt/vol2, /mnt/vol3>
+UUID=cf3ccfc9-64ac-40b7-8350-6d06dba288d2  /mnt/vol1  ext4  defaults,nofail  0  2
+UUID=9318440e-8739-4c09-987a-1def2dd00fe4  /mnt/vol2  ext4  defaults,nofail  0  2
+UUID=cff1650b-59da-4931-a041-511e09ab59c4  /mnt/vol3  ext4  defaults,nofail  0  2
 ```
  
 ### 5.2 Проверка без перезагрузки
 ```text
 <findmnt --verify>
 
-/
+
    [W] cannot detect on-disk filesystem type (Отказано в доступе)
 none
    [W] cannot detect on-disk filesystem type (Отказано в доступе)
@@ -485,11 +486,166 @@ sudo lvs -a -o name,copy_percent,devices gr03
 ```
 Ключевые выводы:
 ```text
-<journalctl/dmesg>
-<pvs/vgs/lvs с WARNING: Couldn't find device with uuid 71D47u-Cc4t-Lq3T-EcEz-QlLz-m8m3-fwOST5 и [unknown]>
-<vgchange + lvs после аварийной активации: атрибуты rwi-a-r-p-, Cpy%Sync 100,00, файл mirror.txt прочитан>
-<lvconvert --repair, vgreduce --removemissing>
-<итоговый lvs: Cpy%Sync 100,00, без [unknown]>
+Файловая система           Размер Использовано  Дост Использовано% Cмонтировано в
+udev                         1,9G            0  1,9G            0% /dev
+tmpfs                        393M         1,5M  391M            1% /run
+/dev/sde1                     56G          17G   37G           31% /
+tmpfs                        2,0G          12K  2,0G            1% /dev/shm
+tmpfs                        5,0M            0  5,0M            0% /run/lock
+tmpfs                        1,0M            0  1,0M            0% /run/credentials/systemd-journald.service
+tmpfs                        2,0G          16K  2,0G            1% /tmp
+/dev/mapper/gr01-lv_linear   3,9G         796K  3,7G            1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe   3,9G         1,1M  3,7G            1% /mnt/vol2
+tmpfs                        393M          88K  393M            1% /run/user/1000
+ 
+дек 07 20:39:58 Debian systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+дек 07 20:39:58 Debian systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+дек 07 20:39:58 Debian lvm[338]:   1 logical volume(s) in volume group "gr01" monitored
+дек 07 20:39:58 Debian lvm[338]:   1 logical volume(s) in volume group "gr02" monitored
+дек 07 20:39:58 Debian lvm[338]:   WARNING: Couldn't find device with uuid 71D47u-Cc4t-Lq3T-EcEz-QlLz-m8m3-fwOST5.
+дек 07 20:39:58 Debian lvm[338]:   WARNING: VG gr03 is missing PV 71D47u-Cc4t-Lq3T-EcEz-QlLz-m8m3-fwOST5 (last written to /dev/sdh1).
+дек 07 20:39:58 Debian systemd[1]: Finished lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling.
+дек 07 20:39:59 Debian lvm[476]: PV /dev/sdi1 online, VG gr02 is complete.
+дек 07 20:39:59 Debian lvm[475]: PV /dev/sdf1 online, VG gr02 is complete.
+дек 07 20:39:59 Debian lvm[476]: VG gr02 finished
+дек 07 20:39:59 Debian lvm[475]: VG gr02 finished
+дек 07 20:39:59 Debian lvm[481]: PV /dev/sdd1 online, VG gr01 is complete.
+дек 07 20:39:59 Debian lvm[481]: VG gr01 finished
+дек 07 20:39:59 Debian lvm[482]: PV /dev/sdb1 online, VG gr01 is complete.
+дек 07 20:39:59 Debian lvm[482]: VG gr01 finished
+дек 07 20:39:59 Debian lvm[483]: PV /dev/sdh1 online, VG gr03 incomplete (need 1).
+дек 07 20:39:59 Debian lvm[484]: PV /dev/sdc1 online, VG gr01 is complete.
+дек 07 20:39:59 Debian lvm[484]: VG gr01 finished
+дек 07 20:40:05 Debian containerd[950]: time="2026-12-07T20:40:05.241477432+03:00" level=info msg="starting cri plugin" config="{\"containerd\":{\"defaultRuntimeName\":\"runc\",\"runtimes\":{\"runc\":{\"runtimeType\":\"io.containerd.runc.v2\",\"runtimePath\":\"\",\"PodAnnotations\":null,\"ContainerAnnotations\":null,\"options\":{\"BinaryName\":\"\",\"CriuImagePath\":\"\",\"CriuWorkPath\":\"\",\"IoGid\":0,\"IoUid\":0,\"NoNewKeyring\":false,\"Root\":\"\",\"ShimCgroup\":\"\",\"SystemdCgroup\":false},\"privileged_without_host_devices\":false,\"privileged_without_host_devices_all_devices_allowed\":false,\"cgroupWritable\":false,\"baseRuntimeSpec\":\"\",\"cniConfDir\":\"\",\"cniMaxConfNum\":0,\"snapshotter\":\"\",\"sandboxer\":\"podsandbox\",\"disablePauseImagePull\":false,\"io_type\":\"\"}},\"ignoreBlockIONotEnabledErrors\":false,\"ignoreRdtNotEnabledErrors\":false},\"cni\":{\"binDirs\":[\"/opt/cni/bin\"],\"confDir\":\"/etc/cni/net.d\",\"maxConfNum\":1,\"setupSerially\":false,\"confTemplate\":\"\",\"ipPref\":\"\",\"useInternalLoopback\":false},\"enableSelinux\":false,\"selinuxCategoryRange\":1024,\"maxContainerLogLineSize\":16384,\"disableApparmor\":false,\"restrictOOMScoreAdj\":false,\"disableProcMount\":false,\"unsetSeccompProfile\":\"\",\"tolerateMissingHugetlbController\":true,\"disableHugetlbController\":true,\"device_ownership_from_security_context\":false,\"ignoreImageDefinedVolumes\":false,\"netnsMountsUnderStateDir\":false,\"enableUnprivilegedPorts\":true,\"enableUnprivilegedICMP\":true,\"cdiSpecDirs\":[\"/etc/cdi\",\"/var/run/cdi\"],\"drainExecSyncIOTimeout\":\"0s\",\"ignoreDeprecationWarnings\":null,\"statsCollectPeriod\":\"\",\"statsRetentionPeriod\":\"\",\"enableCRIU\":true,\"containerdRootDir\":\"/var/lib/containerd\",\"containerdEndpoint\":\"/run/containerd/containerd.sock\",\"rootDir\":\"/var/lib/containerd/io.containerd.grpc.v1.cri\",\"stateDir\":\"/run/containerd/io.containerd.grpc.v1.cri\"}"
+дек 07 20:40:39 Debian gnome-session[2085]: gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2234: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:39 Debian gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2234: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:40 Debian gnome-session[2085]: gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2254: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:40 Debian gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2254: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:40 Debian gnome-session[2085]: gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2262: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:40 Debian gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2262: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:41 Debian gsd-usb-protect[2311]: Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.usbguard1 was not provided by any .service files
+дек 07 20:41:29 Debian systemd[1]: Dependency failed for mnt-vol3.mount - /mnt/vol3.
+дек 07 20:41:29 Debian systemd[1]: mnt-vol3.mount: Job mnt-vol3.mount/start failed with result 'dependency'.
+
+дек 07 20:39:58 Debian kernel: mtrr: your CPUs had inconsistent variable MTRR settings
+дек 07 20:39:58 Debian kernel: acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+дек 07 20:39:58 Debian kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsupported hypervisor.
+дек 07 20:39:58 Debian kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.
+дек 07 20:39:58 Debian kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics device to avoid problems.
+дек 07 20:39:58 Debian kernel: ata3.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata3.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata4.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata4.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata5.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata5.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata6.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata6.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata7.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata7.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata8.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata8.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata9.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata9.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata10.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata10.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata11.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: ata11.00: LPM support broken, forcing max_power
+дек 07 20:39:58 Debian kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+дек 07 20:39:58 Debian systemd-ssh-generator[323]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+дек 07 20:39:58 Debian (sd-exec-[315]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+дек 07 20:39:58 Debian systemd-udevd[401]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+дек 07 20:39:58 Debian systemd-udevd[401]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 The line has no effect any more, dropping.
+дек 07 20:39:58 Debian systemd-udevd[401]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+дек 07 20:39:58 Debian systemd-udevd[401]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 The line has no effect any more, dropping.
+дек 07 20:39:59 Debian lvm[476]: PV /dev/sdi1 online, VG gr02 is complete.
+дек 07 20:39:59 Debian lvm[475]: PV /dev/sdf1 online, VG gr02 is complete.
+дек 07 20:39:59 Debian lvm[476]: VG gr02 finished
+дек 07 20:39:59 Debian lvm[475]: VG gr02 finished
+дек 07 20:39:59 Debian lvm[481]: PV /dev/sdd1 online, VG gr01 is complete.
+дек 07 20:39:59 Debian lvm[481]: VG gr01 finished
+дек 07 20:39:59 Debian lvm[482]: PV /dev/sdb1 online, VG gr01 is complete.
+дек 07 20:39:59 Debian lvm[482]: VG gr01 finished
+дек 07 20:39:59 Debian lvm[483]: PV /dev/sdh1 online, VG gr03 incomplete (need 1).
+дек 07 20:39:59 Debian lvm[484]: PV /dev/sdc1 online, VG gr01 is complete.
+дек 07 20:39:59 Debian lvm[484]: VG gr01 finished
+дек 07 20:40:05 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.systemd1' requested by ':1.2' (uid=110 pid=1034 comm="/usr/libexec/gnome-session-binary --autostart /usr")
+дек 07 20:40:05 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
+дек 07 20:40:05 Debian gnome-session-binary[1034]: WARNING: Could not check if unit gnome-session-wayland@gnome-login.target is active: Ошибка вызова StartServiceByName для org.freedesktop.systemd1: Process org.freedesktop.systemd1 exited with status 1
+дек 07 20:40:05 Debian wireplumber[1022]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+дек 07 20:40:05 Debian pipewire[1018]: spa.alsa: open failed: Нет такого устройства или адреса
+дек 07 20:40:05 Debian wireplumber[1022]: spa.bluez5: BlueZ system service is not available
+дек 07 20:40:05 Debian kernel: kauditd_printk_skb: 113 callbacks suppressed
+дек 07 20:40:07 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.4' (uid=110 pid=1089 comm="/usr/bin/gnome-shell")
+дек 07 20:40:07 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.a11y.Bus'
+дек 07 20:40:07 Debian /usr/libexec/gdm-wayland-session[1405]: dbus-daemon[1405]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=110 pid=1089 comm="/usr/bin/gnome-shell")
+дек 07 20:40:07 Debian /usr/libexec/gdm-wayland-session[1405]: dbus-daemon[1405]: Successfully activated service 'org.a11y.atspi.Registry'
+дек 07 20:40:07 Debian colord[1420]: failed to get edid data: EDID length is too small
+дек 07 20:40:08 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.3' (uid=110 pid=1089 comm="/usr/bin/gnome-shell")
+дек 07 20:40:08 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=110 pid=1089 comm="/usr/bin/gnome-shell")
+дек 07 20:40:08 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+дек 07 20:40:08 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.3' (uid=110 pid=1089 comm="/usr/bin/gnome-shell")
+дек 07 20:40:08 Debian gnome-shell[1089]: Failed to parse saved session file: Не удалось открыть файл «/var/lib/gdm3/.config/mutter/sessions/104961280636a6f51d179666520580908100000010340000.ms»: Нет такого файла или каталога
+дек 07 20:40:08 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+дек 07 20:40:09 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.systemd1' requested by ':1.10' (uid=110 pid=1563 comm="/usr/libexec/gsd-sharing")
+дек 07 20:40:09 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
+дек 07 20:40:09 Debian gsd-sharing[1563]: Failed to handle service change: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1
+дек 07 20:40:09 Debian gsd-sharing[1563]: Failed to handle service change: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1
+дек 07 20:40:09 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.portal.IBus' requested by ':1.25' (uid=110 pid=1606 comm="ibus-daemon --panel disable")
+дек 07 20:40:09 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.systemd1' requested by ':1.21' (uid=110 pid=1648 comm="/usr/libexec/gsd-housekeeping")
+дек 07 20:40:09 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
+дек 07 20:40:09 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.freedesktop.portal.IBus'
+дек 07 20:40:09 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.20' (uid=110 pid=1652 comm="/usr/libexec/gsd-power")
+дек 07 20:40:09 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'
+дек 07 20:40:09 Debian gsd-media-keys[1604]: Failed to grab accelerator for keybinding settings:playback-repeat
+дек 07 20:40:09 Debian gsd-media-keys[1604]: Failed to grab accelerator for keybinding settings:hibernate
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.portal.IBus' requested by ':1.37' (uid=110 pid=1817 comm="ibus-daemon --panel disable -r --xim")
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.freedesktop.portal.IBus'
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.41' (uid=110 pid=1816 comm="/usr/libexec/mutter-x11-frames")
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.42' (uid=110 pid=1864 comm="/usr/libexec/xdg-desktop-portal")
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gnome' requested by ':1.42' (uid=110 pid=1864 comm="/usr/libexec/xdg-desktop-portal")
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.44' (uid=110 pid=1881 comm="/usr/libexec/xdg-desktop-portal-gnome")
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gnome'
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.42' (uid=110 pid=1864 comm="/usr/libexec/xdg-desktop-portal")
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+дек 07 20:40:10 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Activating service name='org.freedesktop.secrets' requested by ':1.42' (uid=110 pid=1864 comm="/usr/libexec/xdg-desktop-portal")
+дек 07 20:40:10 Debian gnome-keyring-daemon[1914]: discover_other_daemon: 1
+дек 07 20:40:17 Debian kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 3377106870 wd_nsec: 3377105465
+дек 07 20:40:37 Debian xdg-desktop-por[1864]: Failed to create secret proxy: Ошибка вызова StartServiceByName для org.freedesktop.secrets: Истекло время ожидания
+дек 07 20:40:37 Debian xdg-desktop-por[1864]: No skeleton to export
+дек 07 20:40:37 Debian /usr/libexec/gdm-wayland-session[1914]: discover_other_daemon: 1
+дек 07 20:40:37 Debian /usr/libexec/gdm-wayland-session[1030]: dbus-daemon[1030]: [session uid=110 pid=1030 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+дек 07 20:40:37 Debian gdm-password][1925]: gkr-pam: unable to locate daemon control file
+дек 07 20:40:38 Debian pipewire[1964]: spa.alsa: open failed: Нет такого устройства или адреса
+дек 07 20:40:38 Debian wireplumber[1967]: spa.bluez5: BlueZ system service is not available
+дек 07 20:40:38 Debian gnome-keyring-daemon[2109]: discover_other_daemon: 1
+дек 07 20:40:38 Debian gnome-keyring-daemon[2112]: discover_other_daemon: 1
+дек 07 20:40:38 Debian gnome-keyring-daemon[2113]: discover_other_daemon: 1
+дек 07 20:40:39 Debian systemd[1941]: Dependency failed for org.gnome.SettingsDaemon.XSettings.service - GNOME XSettings service.
+дек 07 20:40:39 Debian at-spi2-registr[2152]: Failed to register client: GDBus.Error:org.gnome.SessionManager.AlreadyRegistered: Unable to register client
+дек 07 20:40:39 Debian at-spi2-registr[2152]: Unable to register client with session manager
+дек 07 20:40:39 Debian gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2234: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:40 Debian gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2254: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:40 Debian gnome-session-binary[2085]: GnomeDesktop-WARNING: Could not create transient scope for PID 2262: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+дек 07 20:40:41 Debian gsd-usb-protect[2311]: Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.usbguard1 was not provided by any .service files
+дек 07 20:40:42 Debian gsd-xsettings[2560]: Failed to get current UI scaling factor: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.gnome.Mutter.X11" does not exist
+дек 07 20:40:42 Debian gsd-media-keys[2233]: Failed to grab accelerator for keybinding settings:hibernate
+дек 07 20:40:42 Debian gsd-media-keys[2233]: Failed to grab accelerator for keybinding settings:playback-repeat
+дек 07 20:40:43 Debian gnome-shell[1089]: Connection to xwayland lost
+дек 07 20:40:43 Debian gnome-shell[1089]: Xwayland terminated, exiting since it was mandatory
+дек 07 20:40:43 Debian gnome-shell[1089]: JS ERROR: Gio.IOErrorEnum: Xwayland exited unexpectedly
+                                             @resource:///org/gnome/shell/ui/init.js:21:20
+дек 07 20:40:52 Debian gnome-software[2250]: Only 0 apps for curated list, hiding
+дек 07 20:40:53 Debian gnome-software[2250]: Only 0 apps for recent list, hiding
+дек 07 20:40:55 Debian gnome-software[2250]: failed to get featured apps: no apps to show
+дек 07 20:41:29 Debian systemd[1]: dev-disk-by\x2duuid-cff1650b\x2d59da\x2d4931\x2da041\x2d511e09ab59c4.device: Job dev-disk-by\x2duuid-cff1650b\x2d59da\x2d4931\x2da041\x2d511e09ab59c4.device/start timed out.
+дек 07 20:41:29 Debian systemd[1]: Timed out waiting for device dev-disk-by\x2duuid-cff1650b\x2d59da\x2d4931\x2da041\x2d511e09ab59c4.device - /dev/disk/by-uuid/cff1650b-59da-4931-a041-511e09ab59c4.
+дек 07 20:41:29 Debian systemd[1]: Dependency failed for mnt-vol3.mount - /mnt/vol3.
+дек 07 20:41:29 Debian systemd[1]: Dependency failed for systemd-fsck@dev-disk-by\x2duuid-cff1650b\x2d59da\x2d4931\x2da041\x2d511e09ab59c4.service - File System Check on /dev/disk/by-uuid/cff1650b-59da-4931-a041-511e09ab59c4.
+дек 07 20:45:45 Debian gnome-shell[2118]: Cursor update failed: drmModeAtomicCommit: Недопустимый аргумент
+                         
 ```
 > Примечание: после перезагрузки VG без второго диска сам не активируется, активацию `--activationmode degraded` нужно повторять.
 > Имена дисков смещались (живая половина зеркала была `sdh1`, затем `sdg1`), поэтому перед `fdisk` нового диска имя сверялось по `lsblk`.
@@ -510,14 +666,6 @@ wc -l /mnt/snap/live.txt /mnt/vol1/live.txt
 diff /mnt/snap/live.txt /mnt/vol1/live.txt
 sudo umount /mnt/snap
 sudo lvremove gr01/snap1
-```
-Результаты:
-```text
-<vgs gr01 до снапшота (VFree)>
-<lvs с Origin lv_linear у snap1>
-<wc -l: снапшот = N строк, оригинал = M строк>
-<diff: строки с '>' (~/part6B_diff.txt)>
-<lvremove>
 ```
  
 ## Часть 7. Скрипт инвентаризации script_passport_v4.sh
