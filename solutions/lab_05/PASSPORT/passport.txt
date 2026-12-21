@@ -1,0 +1,93 @@
+===date information===
+Вс 20 дек 2026 15:04:25 MSK
+===hostname information===
+Debian
+===name of user information===
+sergey
+sergey   seat0        2026-12-20 14:13
+sergey   tty2         2026-12-20 14:13
+sergey   sshd         2026-12-20 14:14 (10.0.2.2)
+===information about directory===
+/home/sergey
+===Files===
+Desktop
+docker-workshop
+Documents
+Downloads
+image-10.png
+image-11.png
+image-12.png
+image-13.png
+image-14.png
+image-15.png
+image-1.png
+image-2.png
+image-3.png
+image-4.png
+image-5.png
+image-6.png
+image-7.png
+image-8.png
+image-9.png
+image.png
+key.pub
+Music
+nohup.out
+part1_df.txt
+part1_step3.txt
+part2_after.txt
+part2_before.txt
+part2_df.txt
+part2_root.txt
+part3_df_after.txt
+part3_df_before.txt
+part3_fdisk_after.txt
+part3_fdisk_before.txt
+part3_fsck.txt
+part3_resize.txt
+part3.txt
+part4_all.txt
+part4_df.txt
+part4_extend_after.txt
+part4_extend_before.txt
+part4_gr01.txt
+part4_gr02.txt
+part4_gr03.txt
+part4_lsblk.txt
+part4_pvs.txt
+part5_df.txt
+part5_fstab.txt
+part5_verify.txt
+part6A_df.txt
+part6A_journal.txt
+part6A_warnings.txt
+part6B_diff.txt
+PASSPORT
+Pictures
+Public
+report_3lab.md
+report_lab_04.md
+script221
+script222
+script223
+script224
+script225
+script226
+script23
+script31
+script32
+script32.log
+script_passport.sh
+script_passport_v2.sh
+script_passport_v3.sh
+script_passport_v4.sh
+script_passport_v5.sh
+sound_ban
+ssh_sessions.txt
+Templates
+temp.tmp
+TEST1
+TEST2
+test.txt
+Videos
+=====================
